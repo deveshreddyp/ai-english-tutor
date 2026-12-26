@@ -66,3 +66,11 @@ If you'd like to contribute to the AI English Tutor project, follow these steps:
 ## License
 
 This project is licensed under the [MIT](https://choosealicense.com/licenses/mit/) - see the [LICENSE.md](https://github.com/sushobhith/ai-english-tutor/blob/main/LICENSE.md) file for details.
+### Analysis providers
+
+Use Python 3.12, install requirements.txt and copy .env.example to .env.
+Set TELEGRAM_BOT_TOKEN and OPENAI_API_KEY for the default LangChain backend.
+Unknown LLM_PROVIDER values also select OpenAI. For Hugging Face, set
+LLM_PROVIDER=huggingface, HUGGINGFACEHUB_API_TOKEN and a supported HF_MODEL.
+Only the selected provider receives the transcript. Run the offline tests
+with `python -m unittest discover -v` before starting the Telegram bot.
