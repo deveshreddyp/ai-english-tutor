@@ -7,7 +7,8 @@ from langchain_core.runnables import RunnableLambda, RunnableSequence
 import analyse
 import llm
 
-RESULT = '{"Grammar and Syntax": {"score": 8, "suggestion": "Use a full stop."}}'
+RESULT = json.dumps({key: {"score": 8, "suggestion": "Use a full stop."}
+                     for key in llm.CATEGORIES})
 
 
 class AnalysisTests(unittest.TestCase):

@@ -74,3 +74,13 @@ Unknown LLM_PROVIDER values also select OpenAI. For Hugging Face, set
 LLM_PROVIDER=huggingface, HUGGINGFACEHUB_API_TOKEN and a supported HF_MODEL.
 Only the selected provider receives the transcript. Run the offline tests
 with `python -m unittest discover -v` before starting the Telegram bot.
+
+Install FFmpeg with Opus support for voice messages. Audio is decoded in
+memory and sent to Google Speech Recognition. The transcript goes to the
+selected analysis provider. The bot checks all five scores and suggestions
+before delivering a wrapped PDF through Telegram. Provider failures produce a
+retry message without exposing the transcript or raw provider error.
+
+The offline suite uses a generated Ogg fixture and real FFmpeg, intercepts
+OpenAI HTTP calls and mocks transcription and Telegram delivery. It does
+not exercise account permissions, API quotas or live model quality.
